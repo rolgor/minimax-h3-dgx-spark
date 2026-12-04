@@ -46,6 +46,8 @@ auf einem persistent eingebundenen NVMe-Laufwerk.
 - Ergänzende Anleitungen behandeln Fehlerbehebung, Leistungsmessungen,
   Architektur und Einladungen.
 
+Der gewartete DGX-Produktionsstand ist unter [ComfyUI-Betrieb](docs/ComfyUI-Betrieb.md) dokumentiert.
+
 ## Schnellstart
 
 ### 1. ComfyUI-Quelltext bereitstellen
