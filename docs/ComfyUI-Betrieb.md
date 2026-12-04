@@ -18,7 +18,8 @@ Dokumentation in den von der Version vorgegebenen Paketständen. PyAV und
 Comfy-Angle sind für ARM64 festgelegt. Ein einzelnes OpenCV-Headless-Paket stellt
 `cv2` bereit. rgthree registriert sein JavaScript über die native
 ComfyUI-Schnittstelle. Der Musikbuild kompiliert TorchAudio für die exakte
-NVIDIA-PyTorch-Version und prüft die System- und Seed-VC-Laufzeit getrennt.
+NVIDIA-PyTorch-Version und prüft die System- und Seed-VC-Laufzeit getrennt. Der
+Seed-VC-Build fixiert den kompatiblen Audiotools-Quellstand und protobuf 4.25.9.
 
 Die produktive Compose-Datei referenziert das resultierende Image. Nach einer
 Änderung reproduzieren `maintenance/build.sh render` und
@@ -50,6 +51,6 @@ pausiert. Für die Rückkehr dienen die bisherigen Image-Tags und die dokumentie
 Compose-Konfiguration der Offline-Sicherung. Produktionsdaten von einer
 neueren Datenbankversion vor einer Rückkehr separat prüfen.
 
-Offizielle Quellen: [ComfyUI 0.47.0](https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.47.0),
+Offizielle Quellen. [ComfyUI 0.47.0](https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.47.0),
 [NVIDIA PyTorch 25.11](https://docs.nvidia.com/deeplearning/frameworks/pytorch-release-notes/rel-25-11.html),
 [DGX Spark](https://docs.nvidia.com/dgx/dgx-spark/known-issues.html).

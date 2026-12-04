@@ -41,4 +41,10 @@ RUN set -eux; unset PIP_CONSTRAINT; \
     python -c 'import torch,torchaudio,demucs; x=torch.zeros(1,8000); assert torchaudio.functional.resample(x,8000,16000).shape[-1]==16000'; \
     /opt/seed-env/bin/python -c 'import torch,torchaudio,transformers; assert transformers.__version__=="4.46.3"'; \
     rm -rf /tmp/audio /tmp/audio.tar.gz
+# The upstream audio tools pin permits ONNX and TensorBoard to share protobuf 4.25.
+RUN unset PIP_CONSTRAINT; /opt/seed-env/bin/python -m pip install --no-cache-dir --no-deps \
+      'descript-audiotools @ https://codeload.github.com/descriptinc/audiotools/tar.gz/ffe03e96b4d2dfb3ddecad289a6a95a7e96cc8c6' \
+      protobuf==4.25.9 \
+    && /opt/seed-env/bin/python -m pip check \
+    && /opt/seed-env/bin/python -c 'import dac, onnx, tempfile; from torch.utils.tensorboard import SummaryWriter; tmp=tempfile.TemporaryDirectory(); writer=SummaryWriter(tmp.name); writer.add_scalar("compatibility", 1, 0); writer.close(); tmp.cleanup()'
 WORKDIR /workspace
